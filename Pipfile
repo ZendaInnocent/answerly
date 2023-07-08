@@ -7,6 +7,8 @@ name = "pypi"
 django = "*"
 django-decouple = "*"
 django-allauth = "*"
+django-crispy-forms = "*"
+crispy-bootstrap5 = "*"
 
 [dev-packages]
 
