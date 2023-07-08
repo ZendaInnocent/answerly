@@ -1,4 +1,5 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -9,7 +10,44 @@
   </head>
 
   <body>
-    <h1>Base Template</h1>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="/">QandAP</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText"
+          aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+          <ul class="navbar-nav ms-auto mb-4 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Ask Question</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                About</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item mb-2 mb-lg-0">
+              <a href="" class="nav-link btn-primary rounded text-white px-3">Sign In</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a href="" class="nav-link btn-success rounded text-white px-3">Sign Up</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    
+    <main class="container">
+      {% block content %}
+    
+      {% endblock content %}
+    
+    </main>
 
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
   </body>
