@@ -10,7 +10,7 @@
 
 <!-- Filter buttons sections -->
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <p>{{questions.count | intcomma }} questions</p>
+  <p>{{questions.count | intcomma }} question{{ questions.count | pluralize }}</p>
 
   <div class="btn-group" role="group">
     <a class="btn btn-outline-primary" href="">Newest</a>
@@ -35,12 +35,14 @@
 <div class="d-flex py-3 py-lg-4 px-5 border-top">
   <div class="me-4 col-2 gap-1 text-end mt-2">
     <p>0 votes</p>
-    <p>0 answers</p>
+    <p>
+      {{ question.answers.count }} answer{{ question.answers.count | pluralize }}
+    </p>
     <p>2 views</p>
   </div>
 
   <div>
-    <a href="#">
+    <a href="{{ question.get_absolute_url }}">
       <h3>{{ question.title }}</h3>
     </a>
     <p>

@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import slugify
 
@@ -17,6 +18,9 @@ class Question(models.Model):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self, **kwargs):
+        return reverse('main:question-detail', kwargs={'slug': self.slug})
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
@@ -26,7 +30,9 @@ class Question(models.Model):
 class Answer(models.Model):
     text = models.TextField()
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    question = models.ForeignKey(
+        Question, on_delete=models.CASCADE, related_name='answers'
+    )
     createdAt = models.DateTimeField(auto_now_add=timezone.now())
     updatedAt = models.DateTimeField(auto_now=True)
 
