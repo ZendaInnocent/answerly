@@ -1,7 +1,63 @@
 {% extends 'base.html' %}
-
+{% load humanize %}
 
 {% block content %}
-Questions
+<!-- Top Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>All Questions</h1>
+  <a href="/" class="btn btn-primary">Ask Question</a>
+</div>
+
+<!-- Filter buttons sections -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p>{{questions.count | intcomma }} questions</p>
+
+  <div class="btn-group" role="group">
+    <a class="btn btn-outline-primary" href="">Newest</a>
+    <a class="btn btn-outline-primary" href="">Active</a>
+    <a class="btn btn-outline-primary" href="">Bountied</a>
+    <a class="btn btn-outline-primary" href="">Unanswered</a>
+    <div class="btn-group" role="group">
+      <button class="btn btn-outline-primary dropdown-toggle" type="button" id="moreDropdown" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        More
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="moreDropdown">
+        <li><a class="dropdown-item" href="#">Frequent</a></li>
+        <li><a class="dropdown-item" href="#">Score</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- List of Questions -->
+{% for question in questions %}
+<div class="d-flex py-3 py-lg-4 px-5 border-top">
+  <div class="me-4 col-2 gap-1 text-end mt-2">
+    <p>0 votes</p>
+    <p>0 answers</p>
+    <p>2 views</p>
+  </div>
+
+  <div>
+    <a href="#">
+      <h3>{{ question.title }}</h3>
+    </a>
+    <p>
+      {{ question.text }}
+    </p>
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <a href="" class="btn btn-primary">tag2</a>
+        <a href="" class="btn btn-primary">tag3</a>
+      </div>
+      <div class="d-flex">
+        <a href="" class="me-3">{{ question.user.username }}</a>
+        <p>{{ question.createdAt | naturaltime}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endfor %}
 {% endblock content %}
-    
