@@ -1,3 +1,34 @@
+from django.contrib.auth import get_user_model
 from django.db import models
+from django.utils import timezone
+from django.utils.text import slugify
 
-# Create your models here.
+User = get_user_model()
+
+
+class Question(models.Model):
+    slug = models.CharField(max_length=100)
+    title = models.CharField(max_length=140)
+    text = models.TextField()
+    user = models.ForeignKey(to=User, on_delete=models.CASCADE)
+    createdAt = models.DateTimeField(auto_now_add=timezone.now())
+    updatedAt = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        return super().save(*args, **kwargs)
+
+
+class Answer(models.Model):
+    text = models.TextField()
+    user = models.ForeignKey(to=User, on_delete=models.CASCADE)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    createdAt = models.DateTimeField(auto_now_add=timezone.now())
+    updatedAt = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ('-createdAt',)
