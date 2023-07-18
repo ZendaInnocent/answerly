@@ -9,6 +9,8 @@ django-decouple = "*"
 django-allauth = "*"
 django-crispy-forms = "*"
 crispy-bootstrap5 = "*"
+pytest-django = "*"
+pytest = "*"
 
 [dev-packages]
 
