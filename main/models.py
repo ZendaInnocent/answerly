@@ -3,6 +3,7 @@ from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import slugify
+from taggit.managers import TaggableManager
 
 User = get_user_model()
 
@@ -12,8 +13,10 @@ class Question(models.Model):
     title = models.CharField(max_length=140)
     text = models.TextField()
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
-    createdAt = models.DateTimeField(auto_now_add=timezone.now())
-    updatedAt = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=timezone.now())
+    updated_at = models.DateTimeField(auto_now=True)
+
+    tags = TaggableManager()
 
     def __str__(self):
         return self.title

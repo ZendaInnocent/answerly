@@ -9,9 +9,16 @@ class AnswerInline(admin.TabularInline):
 
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
-    prepopulated_fields = {'slug': ['title']}
-    ordering = ['createdAt']
-    search_fields = ['text']
+    prepopulated_fields = {
+        'slug': ['title'],
+    }
+    ordering = [
+        'created_at',
+    ]
+    search_fields = [
+        'title',
+        'text',
+    ]
     inlines = [
         AnswerInline,
     ]

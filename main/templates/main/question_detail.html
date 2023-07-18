@@ -1,6 +1,49 @@
 {% extends 'base.html' %}
+{% load humanize %}
 
 {% block content %}
-The question detail {{ question.slug }}
+<div class="d-flex align-items-center justify-content-between">
+  <h1>{{ question.title }}</h1>
+  <a href="" class="btn btn-primary">Ask Question</a>
+</div>
+
+<div class="my-3">
+  <small class="me-3">Asked {{ question.created_at | naturaltime }}</small>
+  <small class="me-3">Modified {{ question.updated_at | naturaltime }}</small>
+  <small class="me-3">Viewed 20k times</small>
+</div>
+
+<!-- Question Text -->
+<div class="border-top py-3">
+  <p>
+    {{ question.text }}
+  </p>
+</div>
+
+<!-- Tags -->
+<div>
+  <a href="" class="btn btn-primary">html</a>
+  <a href="" class="btn btn-primary">django</a>
+  <a href="" class="btn btn-primary">visual-studio-code</a>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+  <p>{{ question.answers.count }} Answer{{ question.answers.count | pluralize }}</p>
+
+  <div>
+    <p class="mb-0">Sorted by:</p>
+    <div class="dropdown">
+      <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+        aria-haspopup="true" aria-expanded="false">
+        Highest Score (default)
+      </button>
+      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+        <a class="dropdown-item" href="#">Highest Score (default)</a>
+        <a class="dropdown-item" href="#">Another action</a>
+        <a class="dropdown-item" href="#">Something else here</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 {% endblock content %}
