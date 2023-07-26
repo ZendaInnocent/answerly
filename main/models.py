@@ -18,6 +18,11 @@ class Question(models.Model):
 
     tags = TaggableManager()
 
+    class Meta:
+        ordering = [
+            '-created_at',
+        ]
+
     def __str__(self):
         return self.title
 
@@ -36,8 +41,8 @@ class Answer(models.Model):
     question = models.ForeignKey(
         Question, on_delete=models.CASCADE, related_name='answers'
     )
-    createdAt = models.DateTimeField(auto_now_add=timezone.now())
-    updatedAt = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=timezone.now())
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ('-createdAt',)
+        ordering = ('-created_at',)

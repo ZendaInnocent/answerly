@@ -1,35 +1,30 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import get_object_or_404, render
-from django.views.generic import CreateView
+from django.views.generic import CreateView, DetailView, ListView
 
-from . import forms
+from .forms import AnswerForm, QuestionForm
 from .models import Question
 
 
-def question_list(request):
-    questions = Question.objects.all()
-
-    template_name = 'main/question_list.html'
-    context = {
-        'questions': questions,
-    }
-
-    return render(request, template_name, context)
+class QuestionListView(ListView):
+    model = Question
 
 
-def question_detail(request, slug):
-    question = get_object_or_404(Question, slug=slug)
+class QuestionDetailView(DetailView):
+    model = Question
 
-    template_name = 'main/question_detail.html'
-    context = {
-        'question': question,
-    }
-
-    return render(request, template_name, context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['answer_form'] = AnswerForm(
+            initial={
+                'question': self.model.id,
+                'user': self.request.user.id,
+            }
+        )
+        return context
 
 
 class QuestionAskView(LoginRequiredMixin, CreateView):
-    form_class = forms.QuestionForm
+    form_class = QuestionForm
     template_name = 'main/ask_question.html'
 
     def get_initial(self):
