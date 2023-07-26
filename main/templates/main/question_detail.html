@@ -4,7 +4,7 @@
 {% block content %}
 <div class="d-flex align-items-center justify-content-between">
   <h1>{{ question.title }}</h1>
-  <a href="" class="btn btn-primary">Ask Question</a>
+  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">Ask Question</a>
 </div>
 
 <div class="my-3">
