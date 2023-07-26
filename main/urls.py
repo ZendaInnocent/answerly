@@ -20,4 +20,9 @@ urlpatterns = [
         views.QuestionDetailView.as_view(),
         name='question-detail',
     ),
+    path(
+        '<slug:slug>/answer/',
+        views.create_answer,
+        name='answer-question',
+    ),
 ]

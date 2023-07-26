@@ -1,8 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.views.generic import CreateView, DetailView, ListView
 
 from .forms import AnswerForm, QuestionForm
-from .models import Question
+from .models import Answer, Question
 
 
 class QuestionListView(ListView):
@@ -28,4 +30,17 @@ class QuestionAskView(LoginRequiredMixin, CreateView):
     template_name = 'main/ask_question.html'
 
     def get_initial(self):
-        return {'user': self.request.user}
+        return {
+            'user': self.request.user,
+        }
+
+
+def create_answer(request, slug):
+    question = get_object_or_404(Question, slug=slug)
+    if request.method == 'POST':
+        Answer.objects.create(
+            question=question,
+            user=request.user,
+            text=request.POST.get('text'),
+        )
+        return HttpResponse(status=204)
