@@ -6,6 +6,11 @@ from .forms import AnswerForm, QuestionForm
 from .models import Answer, Question
 
 
+def index(request):
+    context = {}
+    return render(request, 'main/index.html', context)
+
+
 class QuestionListView(ListView):
     model = Question
 
@@ -35,11 +40,17 @@ class QuestionAskView(LoginRequiredMixin, CreateView):
 
 
 def create_answer(request, slug):
+    template_name = 'main/partials/answer.html'
     question = get_object_or_404(Question, slug=slug)
+
     if request.method == 'POST':
         answer = Answer.objects.create(
             question=question,
             user=request.user,
             text=request.POST.get('text'),
         )
-        return render(request, 'main/partials/answer.html', {'answer': answer})
+        return render(
+            request,
+            template_name,
+            {'answer': answer},
+        )

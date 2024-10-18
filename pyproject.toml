@@ -1,0 +1,22 @@
+[project]
+name = "answerly"
+version = "0.1.0"
+description = "Questions and Answers Platform written in Django"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "crispy-bootstrap5>=2024.10",
+    "django-allauth[socialaccount]>=65.0.2",
+    "django-crispy-forms>=2.3",
+    "django-taggit>=6.1.0",
+    "django>=5.1.2",
+    "python-decouple>=3.8",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest-django>=4.9.0",
+]
+
+[tool.ruff.format]
+quote-style = "single"

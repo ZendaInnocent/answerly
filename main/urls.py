@@ -5,23 +5,24 @@ from . import views
 app_name = 'main'
 
 urlpatterns = [
+    path('', views.index, name='index'),
     path(
-        '',
+        'questions/',
         views.QuestionListView.as_view(),
         name='questions-list',
     ),
     path(
-        'ask/',
+        'questions/ask/',
         views.QuestionAskView.as_view(),
         name='ask-question',
     ),
     path(
-        '<slug:slug>/',
+        'questions/<slug:slug>/',
         views.QuestionDetailView.as_view(),
         name='question-detail',
     ),
     path(
-        '<slug:slug>/answer/',
+        'questions/<slug:slug>/answer/',
         views.create_answer,
         name='answer-question',
     ),
