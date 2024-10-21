@@ -25,4 +25,9 @@ urlpatterns = [
         views.answer_create_update_view,
         name='answer-question',
     ),
+    path(
+        'tag/<slug:slug>/',
+        views.tag_detail_view,
+        name='tag-detail',
+    ),
 ]

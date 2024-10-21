@@ -4,7 +4,9 @@
 {% block content %}
 <!-- Top Header -->
 <div class="d-flex justify-content-between align-items-center mb-4">
-  <h1>All Questions</h1>
+  <h1>
+    All Questions {% if tag %}tagged "{{ tag.name }}"{% endif %}
+  </h1>
   <a href="{% url 'main:ask-question' %}" class="btn btn-primary">
     Ask Question
   </a>
@@ -63,7 +65,7 @@
       <div class="">
         Tags:
         {% for tag in question.tags.all %}
-        <a href="" class="btn btn-primary btn-sm">
+        <a href="{% url 'main:tag-detail' tag.slug %}" class="btn btn-primary btn-sm">
           {{ tag.name }}
         </a>
         {% endfor %}

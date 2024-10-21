@@ -69,3 +69,10 @@ def get_answer_form(question, user):
                 'user': user,
             }
         )
+
+
+def tag_detail_view(request, slug):
+    tag = Question.tags.get(slug=slug)
+    questions = Question.objects.filter(tags=tag)
+    context = {'questions': questions, 'tag': tag}
+    return render(request, 'main/question_list.html', context)

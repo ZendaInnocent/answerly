@@ -27,7 +27,7 @@
 <div>
   {% for tag in question.tags.all %}
   Tags:
-  <a href="" class="btn btn-primary btn-sm">
+  <a href="{% url 'main:tag-detail' tag.slug %}" class="btn btn-primary btn-sm">
     {{ tag.name }}
   </a>
   {% endfor %}
