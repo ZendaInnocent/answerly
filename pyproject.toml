@@ -15,8 +15,23 @@ dependencies = [
 
 [tool.uv]
 dev-dependencies = [
+    "pytest-cov>=5.0.0",
     "pytest-django>=4.9.0",
 ]
 
 [tool.ruff.format]
 quote-style = "single"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = ["--cov"]
+
+[tool.coverage.run]
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+    "*/settings.py",
+    "*/.venv/*",
+    "*/manage.py",
+    "*/__init__.py",
+]
