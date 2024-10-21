@@ -9,11 +9,18 @@ class AnswerInline(admin.TabularInline):
 
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
+    list_display = [
+        'title',
+        'text',
+        'user',
+        'created_at',
+        'updated_at',
+    ]
     prepopulated_fields = {
         'slug': ['title'],
     }
     ordering = [
-        'created_at',
+        '-created_at',
     ]
     search_fields = [
         'title',

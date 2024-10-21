@@ -5,7 +5,9 @@
 {% block content %}
 <div class="d-flex align-items-center justify-content-between">
   <h1>{{ question.title }}</h1>
-  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">Ask Question</a>
+  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">
+    Ask Question
+  </a>
 </div>
 
 <div class="my-3">
@@ -24,12 +26,17 @@
 <!-- Tags -->
 <div>
   {% for tag in question.tags.all %}
-  <a href="" class="btn btn-primary">{{ tag.name }}</a>
+  Tags:
+  <a href="" class="btn btn-primary btn-sm">
+    {{ tag.name }}
+  </a>
   {% endfor %}
 </div>
 
 <div class="d-flex justify-content-between align-items-center">
-  <p>{{ question.answers.count }} Answer{{ question.answers.count | pluralize }}</p>
+  <p>
+    {{ question.answers.count }} Answer{{ question.answers.count | pluralize }}
+  </p>
 
   <div>
     <p class="mb-0">Sorted by:</p>
@@ -56,14 +63,18 @@
 
 <!-- Answer form -->
 
+{% if answer_form %}
 <div class="py-3">
   <h3>Your Answer</h3>
 
-  <form method="POST" hx-post="/questions/{{ question.slug }}/answer/" hx-target="#answers" hx-swap="afterbegin">
+  <form method="POST" hx-post="{% url 'main:answer-question' question.slug %}" hx-target="#answers" hx-swap="afterend">
     {% csrf_token %}
     {{ answer_form | crispy }}
-    <button class="btn btn-primary">Answer</button>
+    <button class="btn btn-primary">
+      Answer
+    </button>
   </form>
 </div>
+{% endif %}
 
 {% endblock content %}

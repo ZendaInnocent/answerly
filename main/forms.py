@@ -6,8 +6,8 @@ from .models import Answer, Question
 
 class QuestionForm(forms.ModelForm):
     user = forms.ModelChoiceField(
-        widget=forms.HiddenInput,
         queryset=get_user_model().objects.all(),
+        widget=forms.HiddenInput,
         disabled=True,
     )
 
@@ -23,13 +23,13 @@ class QuestionForm(forms.ModelForm):
 
 class AnswerForm(forms.ModelForm):
     user = forms.ModelChoiceField(
-        widget=forms.HiddenInput,
         queryset=get_user_model().objects.all(),
+        widget=forms.HiddenInput,
         disabled=True,
     )
     question = forms.ModelChoiceField(
-        widget=forms.HiddenInput,
         queryset=Question.objects.all(),
+        widget=forms.HiddenInput,
         disabled=True,
     )
 

@@ -1,7 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.text import slugify
 from taggit.managers import TaggableManager
 
@@ -9,13 +8,12 @@ User = get_user_model()
 
 
 class Question(models.Model):
-    slug = models.CharField(max_length=100)
+    slug = models.CharField(max_length=140, unique=True)
     title = models.CharField(max_length=140)
     text = models.TextField()
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
-    created_at = models.DateTimeField(auto_now_add=timezone.now())
+    created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
     tags = TaggableManager()
 
     class Meta:
@@ -27,7 +25,10 @@ class Question(models.Model):
         return self.title
 
     def get_absolute_url(self, **kwargs):
-        return reverse('main:question-detail', kwargs={'slug': self.slug})
+        return reverse(
+            'main:question-detail',
+            kwargs={'slug': self.slug},
+        )
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -41,8 +42,11 @@ class Answer(models.Model):
     question = models.ForeignKey(
         Question, on_delete=models.CASCADE, related_name='answers'
     )
-    created_at = models.DateTimeField(auto_now_add=timezone.now())
+    is_accepted = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ('-created_at',)
+        ordering = [
+            'created_at',
+        ]

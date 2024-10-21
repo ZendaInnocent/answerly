@@ -5,12 +5,16 @@
 <!-- Top Header -->
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>All Questions</h1>
-  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">Ask Question</a>
+  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">
+    Ask Question
+  </a>
 </div>
 
 <!-- Filter buttons sections -->
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <p>{{questions.count | intcomma }} question{{ questions.count | pluralize }}</p>
+  <p>
+    {{questions.count | intcomma }} Question{{ questions.count | pluralize }}
+  </p>
 
   <div class="btn-group" role="group">
     <a class="btn btn-outline-primary" href="">Newest</a>
@@ -34,31 +38,47 @@
 {% for question in questions %}
 <div class="d-flex py-3 py-lg-4 px-5 border-top">
   <div class="me-4 col-2 gap-1 text-end mt-2">
-    <p>0 votes</p>
+    <p>
+      0 votes
+    </p>
     <p>
       {{ question.answers.count }} answer{{ question.answers.count | pluralize }}
     </p>
-    <p>2 views</p>
+    <p>
+      2 views
+    </p>
   </div>
 
   <div>
     <a href="{{ question.get_absolute_url }}">
-      <h3>{{ question.title }}</h3>
+      <h3>
+        {{ question.title | truncatechars:90 }}
+      </h3>
     </a>
     <p>
-      {{ question.text }}
+      {{ question.text | truncatechars:300 }}
     </p>
     <div class="d-flex justify-content-between align-items-center">
-      <div>
-        {% if question.tags %}
+      {% if question.tags %}
+      <div class="">
+        Tags:
         {% for tag in question.tags.all %}
-        <a href="" class="btn btn-primary">{{ tag.name }}</a>
+        <a href="" class="btn btn-primary btn-sm">
+          {{ tag.name }}
+        </a>
         {% endfor %}
-        {% endif %}
       </div>
+      {% endif %}
       <div class="d-flex">
-        <a href="" class="me-3">{{ question.user.username }}</a>
-        <p>{{ question.created_at | naturaltime}}</p>
+        <p>
+          Posted by:
+          <a href="" class="me-3">
+            {{ question.user.username }}
+          </a>
+        </p>
+        <p>
+          {{ question.created_at | naturaltime}}
+        </p>
       </div>
     </div>
   </div>
