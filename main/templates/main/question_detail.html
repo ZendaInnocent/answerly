@@ -3,78 +3,78 @@
 {% load crispy_forms_tags %}
 
 {% block content %}
-<div class="d-flex align-items-center justify-content-between">
-  <h1>{{ question.title }}</h1>
-  <a href="{% url 'main:ask-question' %}" class="btn btn-primary">
-    Ask Question
-  </a>
-</div>
+  <div class="d-flex align-items-center justify-content-between">
+    <h1>{{ question.title }}</h1>
+    <a href="{% url 'main:ask-question' %}" class="btn btn-primary">
+      Ask Question
+    </a>
+  </div>
 
-<div class="my-3">
-  <small class="me-3">Asked {{ question.created_at | naturaltime }}</small>
-  <small class="me-3">Modified {{ question.updated_at | naturaltime }}</small>
-  <small class="me-3">Viewed 20k times</small>
-</div>
+  <div class="my-3">
+    <small class="me-3">Asked {{ question.created_at | naturaltime }}</small>
+    <small class="me-3">Modified {{ question.updated_at | naturaltime }}</small>
+    <small class="me-3">Viewed 20k times</small>
+  </div>
 
-<!-- Question Text -->
-<div class="border-top py-3">
-  <p>
-    {{ question.text }}
-  </p>
-</div>
+  <!-- Question Text -->
+  <div class="border-top py-3">
+    <p>{{ question.text }}</p>
+  </div>
 
-<!-- Tags -->
-<div>
-  {% for tag in question.tags.all %}
-  Tags:
-  <a href="{% url 'main:tag-detail' tag.slug %}" class="btn btn-primary btn-sm">
-    {{ tag.name }}
-  </a>
-  {% endfor %}
-</div>
-
-<div class="d-flex justify-content-between align-items-center">
-  <p>
-    {{ question.answers.count }} Answer{{ question.answers.count | pluralize }}
-  </p>
-
+  <!-- Tags -->
   <div>
-    <p class="mb-0">Sorted by:</p>
-    <div class="dropdown">
-      <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
-        aria-haspopup="true" aria-expanded="false">
-        Highest Score (default)
-      </button>
-      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-        <a class="dropdown-item" href="#">Highest Score (default)</a>
-        <a class="dropdown-item" href="#">Another action</a>
-        <a class="dropdown-item" href="#">Something else here</a>
+    Tags:
+    {% for tag in question.tags.all %}
+      <a href="{% url 'main:tag-detail' tag.slug %}"
+         class="btn btn-primary btn-sm">{{ tag.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% if question.answers %}
+    <div class="d-flex justify-content-between align-items-center">
+      <p>
+        {{ question.answers.count }} Answer{{ question.answers.count | pluralize }}
+      </p>
+
+      <div>
+        <p class="mb-0">Sorted by:</p>
+        <div class="dropdown">
+          <button class="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  id="dropdownMenuButton"
+                  data-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false">Highest Score (default)</button>
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="dropdown-item" href="#">Highest Score (default)</a>
+            <a class="dropdown-item" href="#">Another action</a>
+            <a class="dropdown-item" href="#">Something else here</a>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- Answers -->
-<div id="answers">
-  {% for answer in question.answers.all %}
-  {% include 'main/partials/answer.html' %}
-  {% endfor %}
-</div>
+    <!-- Answers -->
+    <div id="answers">
+      {% for answer in answers %}
+        {% include 'main/partials/answer.html' %}
+      {% endfor %}
+    </div>
 
-<!-- Answer form -->
+    <!-- Answer form -->
+    {% if answer_form and request.user.is_authenticated %}
+      <div class="py-3">
+        <h3>Your Answer</h3>
 
-{% if answer_form %}
-<div class="py-3">
-  <h3>Your Answer</h3>
-
-  <form method="POST" hx-post="{% url 'main:answer-question' question.slug %}" hx-target="#answers" hx-swap="afterend">
-    {% csrf_token %}
-    {{ answer_form | crispy }}
-    <button class="btn btn-primary">
-      Answer
-    </button>
-  </form>
-</div>
-{% endif %}
-
+        <form method="post"
+              hx-post="{% url 'main:answer-question' question.slug %}"
+              hx-target="#answers"
+              hx-swap="afterend">
+          {% csrf_token %}
+          {{ answer_form | crispy }}
+          <button class="btn btn-primary">Answer</button>
+        </form>
+      </div>
+    {% endif %}
+  {% endif %}
 {% endblock content %}

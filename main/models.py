@@ -50,3 +50,15 @@ class Answer(models.Model):
         ordering = [
             'created_at',
         ]
+
+
+class AnswerVote(models.Model):
+    VOTE_TYPES = (
+        ('up', 'Upvote'),
+        ('down', 'Downvote'),
+    )
+    answer = models.ForeignKey(Answer, on_delete=models.CASCADE, related_name='votes')
+    user = models.OneToOneField(to=User, on_delete=models.CASCADE)
+    vote_type = models.CharField(max_length=6, choices=VOTE_TYPES)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)

@@ -60,9 +60,9 @@
     <p>
       {{ question.text | truncatechars:300 }}
     </p>
-    <div class="d-flex justify-content-between align-items-center">
+    <div class="">
       {% if question.tags %}
-      <div class="">
+      <div class="mb-2">
         Tags:
         {% for tag in question.tags.all %}
         <a href="{% url 'main:tag-detail' tag.slug %}" class="btn btn-primary btn-sm">
@@ -71,7 +71,7 @@
         {% endfor %}
       </div>
       {% endif %}
-      <div class="d-flex">
+      <div class="d-flex align-items-center">
         <p>
           Posted by:
           <a href="" class="me-3">

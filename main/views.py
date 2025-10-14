@@ -1,10 +1,13 @@
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import CreateView, ListView
 
 from .forms import AnswerForm, QuestionForm
-from .models import Answer, Question
+from .models import Answer, AnswerVote, Question
 
 
 def index(request):
@@ -20,10 +23,14 @@ class QuestionListView(ListView):
 def question_detail_view(request, slug):
     question = get_object_or_404(Question, slug=slug)
     answer_form = get_answer_form(question, request.user)
+    paginator = Paginator(question.answers.all(), 10)
+    page_number = request.GET.get('page', 1)
+    answers = paginator.get_page(page_number)
 
     context = {
         'question': question,
         'answer_form': answer_form,
+        'answers': answers,
     }
     return render(request, 'main/question_detail.html', context)
 
@@ -76,3 +83,17 @@ def tag_detail_view(request, slug):
     questions = Question.objects.filter(tags=tag)
     context = {'questions': questions, 'tag': tag}
     return render(request, 'main/question_list.html', context)
+
+
+@csrf_exempt
+@login_required
+def answer_upvote_view(request, answer_id):
+    answer = get_object_or_404(Answer, pk=answer_id)
+    user = request.user
+
+    AnswerVote.objects.create(
+        answer=answer,
+        user=user,
+        vote_type='up',
+    )
+    return render(request, 'main/partials/answer.html', {'answer': answer})
