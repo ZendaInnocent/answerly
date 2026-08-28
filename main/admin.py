@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Answer, Question
+from .models import Answer, AnswerVote, Question
 
 
 class AnswerInline(admin.TabularInline):
@@ -29,3 +29,9 @@ class QuestionAdmin(admin.ModelAdmin):
     inlines = [
         AnswerInline,
     ]
+
+
+@admin.register(AnswerVote)
+class AnswerVoteAdmin(admin.ModelAdmin):
+    list_display = ['answer', 'user', 'vote_type', 'created_at']
+    list_filter = ['vote_type']

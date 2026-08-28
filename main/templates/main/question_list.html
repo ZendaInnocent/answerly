@@ -41,13 +41,10 @@
 <div class="d-flex py-3 py-lg-4 px-5 border-top">
   <div class="me-4 col-2 gap-1 text-end mt-2">
     <p>
-      0 votes
+      {{ question.total_votes }} vote{{ question.total_votes|pluralize }}
     </p>
     <p>
       {{ question.answers.count }} answer{{ question.answers.count | pluralize }}
-    </p>
-    <p>
-      2 views
     </p>
   </div>
 

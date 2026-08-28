@@ -24,7 +24,11 @@ class Question(models.Model):
     def __str__(self):
         return self.title
 
-    def get_absolute_url(self, **kwargs):
+    @property
+    def total_votes(self):
+        return AnswerVote.objects.filter(answer__question=self).count()
+
+    def get_absolute_url(self):
         return reverse(
             'main:question-detail',
             kwargs={'slug': self.slug},
@@ -33,6 +37,10 @@ class Question(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
+            suffix = 1
+            while Question.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                self.slug = f'{slugify(self.title)}-{suffix}'
+                suffix += 1
         return super().save(*args, **kwargs)
 
 
@@ -51,6 +59,10 @@ class Answer(models.Model):
             'created_at',
         ]
 
+    @property
+    def net_votes(self):
+        return self.votes.filter(vote_type='up').count() - self.votes.filter(vote_type='down').count()
+
 
 class AnswerVote(models.Model):
     VOTE_TYPES = (
@@ -58,7 +70,15 @@ class AnswerVote(models.Model):
         ('down', 'Downvote'),
     )
     answer = models.ForeignKey(Answer, on_delete=models.CASCADE, related_name='votes')
-    user = models.OneToOneField(to=User, on_delete=models.CASCADE)
+    user = models.ForeignKey(to=User, on_delete=models.CASCADE)
     vote_type = models.CharField(max_length=6, choices=VOTE_TYPES)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['answer', 'user'],
+                name='unique_answer_vote_per_user',
+            ),
+        ]

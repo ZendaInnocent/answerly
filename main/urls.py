@@ -31,5 +31,6 @@ urlpatterns = [
         name='tag-detail',
     ),
     # for htmx
-    path('upvote/<int:answer_id>/', views.answer_upvote_view, name='answer-upvote'),
+    path('vote/<int:answer_id>/<str:vote_type>/', views.answer_vote_view, name='answer-vote'),
+    path('accept/<int:answer_id>/', views.accept_answer_view, name='accept-answer'),
 ]

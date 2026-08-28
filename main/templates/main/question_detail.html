@@ -13,7 +13,6 @@
   <div class="my-3">
     <small class="me-3">Asked {{ question.created_at | naturaltime }}</small>
     <small class="me-3">Modified {{ question.updated_at | naturaltime }}</small>
-    <small class="me-3">Viewed 20k times</small>
   </div>
 
   <!-- Question Text -->
@@ -30,51 +29,32 @@
     {% endfor %}
   </div>
 
-  {% if question.answers %}
-    <div class="d-flex justify-content-between align-items-center">
-      <p>
-        {{ question.answers.count }} Answer{{ question.answers.count | pluralize }}
-      </p>
+  <div class="d-flex justify-content-between align-items-center">
+    <p>
+      {{ question.answers.count }} Answer{{ question.answers.count | pluralize }}
+    </p>
+  </div>
 
-      <div>
-        <p class="mb-0">Sorted by:</p>
-        <div class="dropdown">
-          <button class="btn btn-secondary dropdown-toggle"
-                  type="button"
-                  id="dropdownMenuButton"
-                  data-toggle="dropdown"
-                  aria-haspopup="true"
-                  aria-expanded="false">Highest Score (default)</button>
-          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-            <a class="dropdown-item" href="#">Highest Score (default)</a>
-            <a class="dropdown-item" href="#">Another action</a>
-            <a class="dropdown-item" href="#">Something else here</a>
-          </div>
-        </div>
-      </div>
+  <!-- Answers -->
+  <div id="answers">
+    {% for answer in answers %}
+      {% include 'main/partials/answer.html' %}
+    {% endfor %}
+  </div>
+
+  <!-- Answer form -->
+  {% if answer_form and request.user.is_authenticated %}
+    <div class="py-3">
+      <h3>Your Answer</h3>
+
+      <form method="post"
+            hx-post="{% url 'main:answer-question' question.slug %}"
+            hx-target="#answers"
+            hx-swap="afterend">
+        {% csrf_token %}
+        {{ answer_form | crispy }}
+        <button class="btn btn-primary">Answer</button>
+      </form>
     </div>
-
-    <!-- Answers -->
-    <div id="answers">
-      {% for answer in answers %}
-        {% include 'main/partials/answer.html' %}
-      {% endfor %}
-    </div>
-
-    <!-- Answer form -->
-    {% if answer_form and request.user.is_authenticated %}
-      <div class="py-3">
-        <h3>Your Answer</h3>
-
-        <form method="post"
-              hx-post="{% url 'main:answer-question' question.slug %}"
-              hx-target="#answers"
-              hx-swap="afterend">
-          {% csrf_token %}
-          {{ answer_form | crispy }}
-          <button class="btn btn-primary">Answer</button>
-        </form>
-      </div>
-    {% endif %}
   {% endif %}
 {% endblock content %}

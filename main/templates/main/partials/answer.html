@@ -1,12 +1,27 @@
 <div class="d-flex align-items-center py-3" id="answer-{{ answer.pk }}">
   <div class="d-flex flex-column align-items-center me-3">
-    <span hx-post="{% url "main:answer-upvote" answer.pk %}"
+    <span hx-post="{% url "main:answer-vote" answer.pk "up" %}"
           hx-target="#answer-{{ answer.pk }}"
           class="btn text-white">&#708;</span>
-    <span>{{ answer.votes.count }}</span>
-    <span class="btn text-white">&#709;</span>
+    <span>{{ answer.net_votes }}</span>
+    <span hx-post="{% url "main:answer-vote" answer.pk "down" %}"
+          hx-target="#answer-{{ answer.pk }}"
+          class="btn text-white">&#709;</span>
+    {% if answer.question.user == request.user and not answer.is_accepted %}
+      <span hx-post="{% url "main:accept-answer" answer.pk %}"
+            hx-target="#answer-{{ answer.pk }}"
+            class="btn btn-outline-success btn-sm mt-2">&#10003;</span>
+    {% endif %}
   </div>
-  <div class="text-start">{{ answer.text }}</div>
+  <div class="text-start flex-grow-1">
+    {% if answer.is_accepted %}
+      <span class="badge bg-success mb-1">Accepted</span>
+    {% endif %}
+    <p>{{ answer.text }}</p>
+    <small class="text-secondary">
+      {{ answer.user.username }} &middot; {{ answer.created_at | naturaltime }}
+    </small>
+  </div>
 </div>
 
 <div class="border-bottom"></div>
